@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Translation</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            margin: 20px;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            text-align: center;
+            margin-top: 20px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="text"] {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        input[type="submit"] {
+            padding: 8px 20px;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .error-message {
+            color: red;
+            font-style: italic;
+        }
+        .translated-sentence {
+            margin-top: 20px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center; /* Center the content */
+        }
+    </style>
+</head>
+<body>
+    <h1>Translation</h1>
+    <form action="/translate" method="post">
+        <label for="sentence">Enter a sentence:</label><br>
+        <input type="text" id="sentence" name="sentence"><br><br>
+        <input type="submit" value="Translate">
+    </form>
+    {% if error_message %}
+    <p class="error-message">Error: {{ error_message }}</p>
+    {% endif %}
+    {% if original_sentence %}
+    <div class="translated-sentence">
+        <p><strong>Original Sentence:</strong> {{ original_sentence }}</p>
+        <p><strong>Translated Sentence:</strong> {{ translated_sentence }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
